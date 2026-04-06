@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #0c0c0d;
+    color: #c8c8cc;
+    font-family: "Space Grotesk", system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #141416;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a3f;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #52525a;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-terminal-surface border border-terminal-border rounded-sm;
+  }
+
+  .btn {
+    @apply px-3 py-1.5 text-sm font-mono font-medium rounded-sm transition-colors
+      border border-terminal-border bg-terminal-surface text-terminal-text
+      hover:border-terminal-amber hover:text-terminal-amber-bright
+      disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply px-3 py-1.5 text-sm font-mono font-medium rounded-sm transition-colors
+      border border-terminal-amber bg-terminal-amber-dim text-terminal-amber-bright
+      hover:bg-terminal-amber hover:text-black
+      disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .input {
+    @apply w-full px-3 py-1.5 text-sm font-mono rounded-sm
+      bg-terminal-bg border border-terminal-border text-terminal-text
+      placeholder-terminal-dim
+      focus:outline-none focus:border-terminal-amber;
+  }
+
+  .label {
+    @apply text-xs font-mono text-terminal-dim uppercase tracking-wider;
+  }
+
+  .badge-score {
+    @apply inline-flex items-center px-1.5 py-0.5 text-xs font-mono rounded-sm border;
+  }
+
+  .section-header {
+    @apply text-xs font-mono text-terminal-dim uppercase tracking-widest border-b border-terminal-border pb-2 mb-4;
+  }
+}
